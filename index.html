@@ -152,31 +152,34 @@ select {
   padding: 80px 0;
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(255,59,48,.25), transparent 34%),
-    radial-gradient(circle at 85% 10%, rgba(255,212,59,.16), transparent 28%),
-    linear-gradient(180deg, #101015 0%, #09090b 100%);
+  background: #09090b;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  z-index: 0;
 }
 
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  background:
+    linear-gradient(90deg, rgba(9,9,11,.94) 0%, rgba(9,9,11,.78) 45%, rgba(9,9,11,.45) 100%),
+    linear-gradient(180deg, rgba(9,9,11,.55) 0%, rgba(9,9,11,.20) 40%, rgba(9,9,11,.85) 100%);
   pointer-events: none;
+  z-index: 0;
 }
 
 .hero .container {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: 1.25fr .75fr;
-  gap: 42px;
-  align-items: center;
+  display: block;
 }
 
 .hero h1 {
@@ -545,6 +548,14 @@ footer {
     font-size: clamp(1.6rem, 8.5vw, 3rem);
   }
 
+  .hero {
+    min-height: calc(100svh - 68px);
+  }
+
+  .hero-bg {
+    object-position: 50% 50%;
+  }
+
   .hero-card {
     order: 2;
   }
@@ -559,34 +570,6 @@ footer {
     transition: none;
   }
 }
-.hero-video {
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.hero-video .video-frame {
-  position: relative;
-  width: 100%;
-  max-width: 340px;
-  aspect-ratio: 9 / 16;
-  overflow: hidden;
-  border-radius: 18px;
-  border: 1px solid rgba(255,255,255,.14);
-  background: #000;
-  box-shadow: 0 18px 50px rgba(0,0,0,.45);
-}
-
-.hero-video .video-frame video {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 </style>
 </head>
 <body>
@@ -617,9 +600,10 @@ footer {
 <main>
 
   <section class="hero" id="home">
+    <video class="hero-bg" autoplay loop muted playsinline preload="auto" poster="img/logo.jpg"><source src="video.mp4" type="video/mp4"></video>
     <div class="container">
-      <div>
-                <h1>Студия эстрадного вокала — ваш путь к сцене и творческому успеху</h1>
+      <div style="max-width: 720px;">
+        <h1>Студия эстрадного вокала — ваш путь к сцене и творческому успеху</h1>
         <p>
           Живые концерты, вокальная студия для детей и взрослых
           и доступные музыкальные занятия для дошкольников.
@@ -627,19 +611,9 @@ footer {
         </p>
         <div class="hero-actions">
           <a class="btn" href="#contact">Записаться на прослушивание</a>
-          
         </div>
       </div>
-
-      <div class="hero-video">
-        <div class="video-frame">
-          <video autoplay loop muted playsinline preload="auto" poster="img/logo.jpg" title="Студия THE BEST">
-            <source src="video.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
-
-          </div>
+    </div>
   </section>
 
     <section class="section" id="band">
@@ -681,7 +655,7 @@ footer {
             <li>Подготовка к конкурсам и сцене</li>
           </ul>
           <p style="margin-top:18px;">Образование: ФГБОУ ВПО «Восточно-Сибирская государственная академия культуры и искусств», квалификация «Хормейстер. Преподаватель музыкальных дисциплин», 2002 год.</p>
-          <p>E-mail: <a href="mailto:dolsimfilipp@mail.ru" style="color:#ffd43b;">dolsimfilipp@mail.ru</a></p>
+          <p>E-mail: <a href="/cdn-cgi/l/email-protection#64000b08170d09020d080d14142409050d084a1611" style="color:#ffd43b;"><span class="__cf_email__" data-cfemail="f692999a859f9b909f9a9f8686b69b979f9ad88483">[email&#160;protected]</span></a></p>
           <div style="margin: 28px 0 40px;">
             <a class="btn" href="#contact">Записаться на прослушивание</a>
           </div>
@@ -947,7 +921,7 @@ footer {
             <div class="contact-item">
               <div>
                 <strong>Email</strong>
-                <span><a href="mailto:dolsimfilipp@mail.ru">dolsimfilipp@mail.ru</a></span>
+                <span><a href="/cdn-cgi/l/email-protection#10747f7c63797d76797c796060507d71797c3e6265"><span class="__cf_email__" data-cfemail="12767d7e617b7f747b7e7b6262527f737b7e3c6067">[email&#160;protected]</span></a></span>
               </div>
             </div>
 
@@ -1033,7 +1007,7 @@ footer {
   </div>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 const burger = document.getElementById('burger');
 const nav = document.getElementById('nav');
 
@@ -1071,5 +1045,6 @@ document.addEventListener('keydown', function(e){
   if (e.key === 'Escape') document.getElementById('lightbox').style.display = 'none';
 });
 </script>
-  </body>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a631968ec9f59dd0',t:'MTc5NjEyMjgyNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a631968ec9f59dd0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
   </html>
